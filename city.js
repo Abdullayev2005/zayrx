@@ -1,7 +1,7 @@
 import * as T from './three.module.min.js';
 // Miqyos sahnasi: 110 ta X monolit, har biri bitta loyiha. Joylashuvi o'nburchakli girih yulduzi ({10/3}): 10 chiziq x 11 X.
 export function city(envMap){
-const S=new T.Scene(),C=new T.PerspectiveCamera(38,1,1,18000),RAD=760,D=RAD*Math.cos(Math.PI*.3),HZ=new T.Color('#2b4152'),still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const S=new T.Scene(),C=new T.PerspectiveCamera(38,1,1,18000),RAD=760,D=RAD*Math.cos(Math.PI*.3),HZ=new T.Color('#29343d'),still=matchMedia('(prefers-reduced-motion:reduce)').matches;
 S.fog=new T.FogExp2(HZ,.004);S.environment=envMap;
 // Osmon: ufqda ko'k tuman, tepada tun
 const dome=new T.Mesh(new T.SphereGeometry(7000,32,24),new T.ShaderMaterial({side:T.BackSide,depthWrite:false,fog:false,uniforms:{h:{value:HZ}},vertexShader:'varying vec3 p;void main(){p=normalize(position);gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
@@ -11,7 +11,7 @@ const key=new T.DirectionalLight('#dbe8ff',2.4);key.position.set(300,900,500);S.
 const sq=(a,h)=>[[-a,-a],[a,-a],[a,a],[-a,a]].map(p=>new T.Vector2(p[0],p[1]+h)),frame=new T.Shape(sq(20,20));frame.holes.push(new T.Path(sq(18.35,20).reverse()));
 const mk=[[[-20,-16.18],[-16.3,-19.8],[.28,-1.77],[5.72,-11.5],[12.4,-4.4],[8.8,1.6],[20,16.5],[16.1,19.8],[-.66,1.9],[-6.15,11.6],[-12.8,4.5],[-9.2,-1.86]],[[-15,-14.2],[-5.85,-2.05],[-9.25,4.1],[-6.75,6.85],[-2.42,-.83]],[[14.6,14],[5.45,1.85],[8.88,-4.35],[6.35,-7.05],[2.04,.6]]].map(a=>a.map(p=>new T.Vector2(p[0],p[1]+20)));
 const mark=new T.Shape(mk[0]);mark.holes.push(new T.Path(mk[1]),new T.Path(mk[2]));
-const g=new T.ExtrudeGeometry([frame,mark],{depth:1.5,bevelEnabled:true,bevelThickness:.12,bevelSize:.12,bevelOffset:-.12,bevelSegments:1}),m=new T.MeshStandardMaterial({color:'#43afff',metalness:.7,roughness:.34,envMapIntensity:1.4});
+const g=new T.ExtrudeGeometry([frame,mark],{depth:1.5,bevelEnabled:true,bevelThickness:.12,bevelSize:.12,bevelOffset:-.12,bevelSegments:1}),m=new T.MeshStandardMaterial({color:'#59636d',metalness:.9,roughness:.36,envMapIntensity:1.4});
 const spots=[],off=[0,.1,.309,.52,.63,.74];
 for(let c=0;c<10;c++){const a=c*Math.PI/5,n=[Math.sin(a),Math.cos(a)],t=[Math.cos(a),-Math.sin(a)];for(const o of off)for(const s of o?[1,-1]:[1])spots.push({x:n[0]*D+t[0]*o*s*RAD,z:n[1]*D+t[1]*o*s*RAD,a,c})}
 const X=new T.InstancedMesh(g,m,spots.length*5),Y=new T.InstancedMesh(g,m,spots.length*5),O=new T.Object3D(),col=new T.Color();

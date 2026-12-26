@@ -9,27 +9,26 @@
 @font-face{font-family:"Inter Tight";src:url(latin.woff2) format("woff2");font-weight:100 900;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2212}
 @font-face{font-family:"Inter Tight";src:url(latin-ext.woff2) format("woff2");font-weight:100 900;font-display:swap;unicode-range:U+0100-02BA,U+1E00-1E9F,U+2C60-2C7F}
 @font-face{font-family:"Inter Tight";src:url(cyrillic.woff2) format("woff2");font-weight:100 900;font-display:swap;unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
-@font-face{font-family:"Zayrx Pixel";src:url(zayrx-pixel.woff2) format("woff2");font-weight:100 900;font-display:swap}
-:root{color-scheme:dark;--ink:#141414;--blue:#43afff;--pad:max(2.6vw,18px);--px:"Zayrx Pixel","Courier New",monospace}
+:root{color-scheme:dark;--ink:#141414;--blue:#43afff;--pad:max(2.6vw,18px)}
 *{box-sizing:border-box;min-width:0}html{background:#141414;scroll-behavior:smooth}html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!important}
 body{margin:0;color:#fff;font:400 17px/1.5 "Inter Tight","Helvetica Neue",Arial,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
-h1,h2,h3,p,ul,fieldset{margin:0;padding:0;border:0}h1,h2,h3{font:400 1em/1 var(--px);text-transform:uppercase;text-wrap:balance}h2{font-size:clamp(32px,4.5vw,84px);line-height:1}
+h1,h2,h3,p,ul,fieldset{margin:0;padding:0;border:0}h1,h2,h3{font-weight:500;letter-spacing:-.045em;text-wrap:balance}h2{font-size:clamp(38px,4.6vw,86px);line-height:1}
 a{color:inherit}button,textarea{font:inherit;color:inherit}:focus-visible{outline:2px solid currentColor;outline-offset:4px}
 #sky,#gl{position:fixed;inset:0;width:100%;height:100vh;height:100lvh;pointer-events:none;display:block}
 main,footer{position:relative}
 .btn{display:inline-flex;align-items:center;min-height:52px;padding:10px 26px;background:var(--blue);color:var(--ink);text-decoration:none;font-weight:600;transition:background .2s,color .2s}.btn:hover{background:#fff}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
 </style></head><body>
-<canvas id="sky" aria-hidden="true"></canvas><canvas id="gl" aria-hidden="true"></canvas>
+<div id="sky" aria-hidden="true"></div><canvas id="gl" aria-hidden="true"></canvas>
 <main>
 
 <style>
 #top{height:100vh;height:100svh;min-height:580px;display:flex;flex-direction:column;padding:0 var(--pad) var(--pad)}
 header{margin:0 calc(var(--pad)*-1);background:linear-gradient(#141414f2,#141414b3 55%,#14141400);display:flex;align-items:center;gap:30px;padding:16px var(--pad) 26px;font-weight:500}header .logo{flex:none;padding:0;margin-right:10px}.logo svg{display:block;height:34px;width:auto}@media(max-width:820px){.logo svg{height:29px}}header nav{display:flex;gap:28px}header a{text-decoration:none;padding:10px 0}header a:hover{text-decoration:underline;text-underline-offset:6px}
 .lang{display:flex}.lang button{background:none;border:0;min-width:44px;height:44px;cursor:pointer;opacity:.65}.lang [aria-pressed=true]{opacity:1}
-h1{font-size:clamp(38px,5.4vw,106px);line-height:.98;max-width:8.6em;color:#fff;margin-top:clamp(12px,5vh,60px)}
+h1{font-size:clamp(42px,5.7vw,112px);line-height:.98;max-width:8.2em;color:#fff;margin-top:clamp(12px,5vh,60px)}
 .low{margin-top:auto;display:flex;flex-wrap:wrap;align-items:flex-end;gap:22px 48px}.low p{max-width:21em;font-size:clamp(17px,1.3vw,21px);line-height:1.42}
-@media(max-width:820px){header nav{display:none}.lang{margin-left:auto}h1{font-size:clamp(32px,10.6vw,84px);max-width:none}.low p{text-shadow:0 0 18px #0a2c60,0 0 6px #0a2c60}}
+@media(max-width:820px){header nav{display:none}.lang{margin-left:auto}h1{font-size:clamp(38px,11.6vw,84px);max-width:none}}
 </style>
 <section id="top" class="see key" data-b="1">
 <header><a class="logo" href="#top"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2369 350" fill="#43afff" role="img" aria-label="Zayrx"><g transform="scale(0.26267) translate(-285 -293)"><path d="M1634.09,402.4c-17.42-15.27-36.26-31.58-55.4-47.8-1.75-1.48-3.46-2.96-5.21-4.41-22.91-19.34-46.15-38.41-68.01-55.36-.98-.77-1.92-1.51-2.89-2.25l-2.12,2.25-51.83,55.36-511.38,546.26-4.54,4.84-23.41,24.55,16.58,29.4,43.36,76.75,152.3,269.68,32.29,58.79,45.88-49.28,155.7-165.75,23.58-24.59-16.78-29.3-104.1-185.53,320.61-427.57,55.4-73.86,1.01-1.35c-.34-.3-.67-.57-1.01-.87ZM1160.62,874.8l-17.42,23.61,14.46,26.54,102.35,181.7-85.8,91.89-146.11-258.42,425.62-454.44-293.09,389.12Z"/><path d="M980.5,973.22l-43.25-76.75-152.64-270.69-32.12-57.68-45.78,48.23-155.93,166.63-23.31,24.62,16.45,29.33,105.31,185.6-309.34,411.46-54.99,73.16c15.34,18.8,33.47,38.58,54.99,59.06,1.24,1.21,2.56,2.42,3.83,3.63,19.17,17.96,40.93,36.46,65.79,55.36.98.74,1.95,1.51,2.96,2.25l2.12-2.25,51.76-55.36,502.88-537.79,4.47-4.78,23.38-24.69-16.58-29.33ZM453.41,1442.76l292.25-389.05,17.52-23.68-14.56-26.5-102.32-181.76,85.74-92.83,146.08,259.46-424.71,454.37Z"/><path fill-rule="evenodd" d="M285 294H1635V1625H285ZM340.500 349.500V1569.500H1579.500V349.500Z"/></g><path fill-rule="evenodd" d="M577.4,234.8L577.4,334.3L676.8,334.3L776.3,334.3L776.3,234.8L676.8,234.8L676.8,135.4L676.8,36.0L577.4,36.0L478.0,36.0L478.0,135.4L577.4,135.4ZM1074.5,36.0L975.1,36.0L975.1,135.4L875.7,135.4L875.7,234.8L875.7,334.3L975.1,334.3L1074.5,334.3L1173.9,334.3L1173.9,234.8L1173.9,135.4L1173.9,36.0ZM1074.5,135.4L1074.5,234.8L975.1,234.8L975.1,135.4ZM1273.4,36.0L1273.4,135.4L1372.8,135.4L1372.8,36.0ZM1273.4,234.8L1273.4,334.3L1372.8,334.3L1472.2,334.3L1472.2,234.8L1571.6,234.8L1571.6,135.4L1571.6,36.0L1472.2,36.0L1472.2,135.4L1372.8,135.4L1372.8,234.8ZM1969.3,135.4L1969.3,36.0L1869.9,36.0L1770.5,36.0L1671.0,36.0L1671.0,135.4L1671.0,234.8L1671.0,334.3L1770.5,334.3L1770.5,234.8L1770.5,135.4L1869.9,135.4ZM2068.7,36.0L2068.7,135.4L2168.1,135.4L2168.1,36.0ZM2267.6,36.0L2267.6,135.4L2367.0,135.4L2367.0,36.0ZM2168.1,135.4L2168.1,234.8L2267.6,234.8L2267.6,135.4ZM2068.7,234.8L2068.7,334.3L2168.1,334.3L2168.1,234.8ZM2267.6,234.8L2267.6,334.3L2367.0,334.3L2367.0,234.8Z"/></svg></a><nav><a href="#yol" data-ru="Как работаем">Qanday ishlaymiz</a><a href="#xizmat" data-ru="Что делаем">Nima quramiz</a><a href="#boshlash" data-ru="Связаться">Bog‘lanish</a></nav><div class="lang"><button id="uz" aria-pressed="true">UZ</button><button id="ru" aria-pressed="false">RU</button></div></header>
@@ -38,9 +37,9 @@ h1{font-size:clamp(38px,5.4vw,106px);line-height:.98;max-width:8.6em;color:#fff;
 </section>
 
 <style>
-.st{min-height:120vh;display:flex;flex-direction:column;justify-content:center;padding:0 var(--pad)}.st>*{max-width:min(38vw,520px)}#s2,#s2~.st{color:var(--ink)}
-.st h2{font-size:clamp(50px,7.6vw,150px);line-height:.85;max-width:none}#s1 h2{color:var(--blue)}.st p{font-size:clamp(20px,1.75vw,28px);line-height:1.35;letter-spacing:-.01em;margin-top:26px;max-width:22em}
-@media(max-width:820px){.st{justify-content:flex-end;padding-bottom:9vh}.st>*{max-width:none}.st h2{font-size:14.4vw}}
+.st{min-height:120vh;display:flex;flex-direction:column;justify-content:center;padding:0 var(--pad)}.st>*{max-width:min(38vw,520px)}#s2~.st{color:var(--ink)}
+.st h2{font-size:clamp(54px,7.6vw,150px);line-height:.92;max-width:none}.st p{font-size:clamp(20px,1.75vw,28px);line-height:1.35;letter-spacing:-.01em;margin-top:26px;max-width:22em}
+@media(max-width:820px){.st{justify-content:flex-end;padding-bottom:9vh}.st>*{max-width:none}.st h2{font-size:17vw}}
 </style>
 <div id="yol" class="see">
 <section id="s1" class="st key" data-b="0.02"><h2 data-ru="Идея">G‘oya</h2><p data-ru="Сначала находим, где ваш бизнес теряет деньги.">Avval biznesingizda pul qayerda yo‘qolayotganini topamiz.</p></section>
@@ -50,12 +49,12 @@ h1{font-size:clamp(38px,5.4vw,106px);line-height:.98;max-width:8.6em;color:#fff;
 </div>
 
 <style>
-#xizmat{height:760vh;background:#141414}#film{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}#film h2{position:absolute;z-index:9;left:var(--pad);top:26px;font-size:24px;color:var(--blue)}
-/* opacity .999: to'liq qoplovchi qatlam ortidagi canvas kesilib qolmasin */.fr{opacity:.999;list-style:none;position:absolute;inset:0;overflow:hidden;background:#141414;will-change:clip-path,transform}.fr img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;will-change:transform}
+#xizmat{height:760vh;background:#141414}#film{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}#film h2{position:absolute;z-index:9;left:var(--pad);top:26px;font-size:19px;letter-spacing:-.01em;color:#fff}
+/* opacity .999: to'liq qoplovchi qatlam ortidagi canvas kesilib qolmasin */.fr{opacity:.999;list-style:none;position:absolute;inset:0;overflow:hidden;background:#141414;will-change:clip-path,transform}.fr img{filter:saturate(.38) brightness(.82) contrast(1.06);position:absolute;inset:0;width:100%;height:100%;object-fit:cover;will-change:transform}
 .fr::after{content:"";position:absolute;inset:0;background:linear-gradient(#141414a0,#14141400 22%,#14141400 46%,#141414f0)}
 .fr>div{position:absolute;z-index:1;left:var(--pad);right:var(--pad);bottom:clamp(24px,5vh,56px);display:grid;grid-template-columns:minmax(0,1fr);align-items:end;gap:16px 48px}
-.fr h3{font-size:clamp(40px,7.4vw,146px);line-height:.85}.fr p{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
-@media(max-width:820px){.fr>div{grid-template-columns:minmax(0,1fr)}.fr h3{font-size:10vw}.fr:nth-child(4) h3{font-size:7.6vw}#xizmat{height:620vh}}
+.fr h3{font-size:clamp(44px,7.6vw,150px);line-height:.95}.fr p{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@media(max-width:820px){.fr>div{grid-template-columns:minmax(0,1fr)}.fr h3{font-size:12vw}.fr:nth-child(4) h3{font-size:10.6vw}#xizmat{height:620vh}}
 @media(prefers-reduced-motion:reduce){#xizmat{height:auto}#film{position:relative;height:auto}.fr{position:relative;height:100vh;clip-path:none!important}}
 </style>
 <section id="xizmat"><div id="film"><h2 data-ru="Что мы делаем">Nima quramiz</h2><ul>
@@ -67,7 +66,7 @@ h1{font-size:clamp(38px,5.4vw,106px);line-height:.98;max-width:8.6em;color:#fff;
 </ul></div></section>
 
 <style>
-#kim{height:560vh}#num{position:sticky;top:0;height:100vh;height:100svh;display:flex;flex-direction:column;justify-content:flex-end;gap:14px;padding:var(--pad);opacity:0}#num b{font:400 clamp(84px,13vw,240px)/.75 var(--px);color:var(--blue)}#num span{font-size:clamp(17px,1.4vw,22px)}
+#kim{height:560vh}#num{position:sticky;top:0;height:100vh;height:100svh;display:flex;flex-direction:column;justify-content:flex-end;gap:14px;padding:var(--pad);opacity:0}#num b{font-weight:500;font-size:clamp(110px,17vw,320px);line-height:.8;letter-spacing:-.06em}#num span{font-size:clamp(17px,1.4vw,22px)}
 @media(prefers-reduced-motion:reduce){#kim{height:260vh}}
 </style>
 <section id="kim" class="see"><p id="num"><b>110+</b> <span data-ru="сданных проектов">topshirilgan loyiha</span></p></section>
